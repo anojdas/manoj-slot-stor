@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MANOJ SLOT STORE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: white;
+      text-align: center;
+      background: linear-gradient(270deg, #ff6600, #33ff00, #3366ff);
+      background-size: 600% 600%;
+      animation: gradientBG 20s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .overlay {
+      background: rgba(0,0,0,0.7);
+      min-height: 100vh;
+      padding: 30px;
+    }
+    .logo {
+      width: 150px;
+      margin: 15px auto;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 40px rgba(255,255,255,0.9);
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 20px rgba(255,255,255,0.4);}
+      to   { box-shadow: 0 0 40px rgba(255,255,255,1);}
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: linear-gradient(90deg,#ff6600,#33ff00,#3366ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 25px;
+    }
+    .note {
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: #ff0000;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(255,0,0,0.8);
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink {
+      0%,100% {opacity:1;}
+      50% {opacity:0.6;}
+    }
+    .info-box, .form-box {
+      margin: 20px auto;
+      padding: 25px;
+      max-width: 500px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(15px);
+      transition: transform 0.5s;
+    }
+    .info-box:hover, .form-box:hover {transform: scale(1.05);}
+    .info-box h2, .form-box h2 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg,#ff6600,#33ff00,#3366ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .info-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .info-box li {
+      margin: 8px 0;
+      padding: 8px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .info-box li:hover {background: rgba(255,255,255,0.2); transform: scale(1.02);}
+    .form-box input, .form-box textarea {
+      width: 90%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .form-box input:focus, .form-box textarea:focus {
+      background: rgba(255,255,255,0.3);
+      box-shadow: 0 0 15px #33ff00;
+    }
+    .form-box button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: linear-gradient(90deg,#ff6600,#33ff00,#3366ff);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+    .form-box button:hover {transform: scale(1.1); box-shadow: 0 0 20px rgba(255,255,255,0.6);}
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <img src="WhatsApp Image 2025-09-05 at 08.45.43_bf1d224c.jpg" class="logo">
+    <h1>👑 Welcome to Manoj Slot Store</h1>
+
+    <!-- Top Note -->
+    <div class="note">USERNAME APKA SAHI DALNA</div>
+
+    <!-- Store Information -->
+    <div class="info-box" id="storeInfo">
+      <h2>💎 Store Information</h2>
+      <ul id="infoList">
+        <li>500 DEPOSIT 300+200</li>
+        <li>160 CB HA</li>
+        <li>BANK ADD NO NEED</li>
+        <li>UPI WITHDRAWAL NO NEED OTP</li>
+        <li>PAYMENT UNDER 24 HOUR</li>
+        <li>AGAR KISIKO SLOT LANA HA DM KAR SAKTA HO</li>
+      </ul>
+    </div>
+
+    <!-- Member Form -->
+    <div class="form-box">
+      <h2>📝 Fill Your Slot Request</h2>
+      <form id="memberForm">
+        <label>USERNAME:</label><br>
+        <input type="text" id="username" placeholder="@username" required><br><br>
+
+        <label>AMOUNT:</label><br>
+        <input type="number" id="amount" required><br><br>
+
+        <label>QUESTION:</label><br>
+        <textarea id="question" required></textarea><br><br>
+
+        <button type="submit">SUBMIT</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Load custom store info if saved
+    function loadStoreInfo(){
+      let info = JSON.parse(localStorage.getItem("storeInfo"));
+      if(info){
+        let ul = document.getElementById("infoList");
+        ul.innerHTML = "";
+        info.forEach(item=>{
+          let li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+      }
+    }
+    loadStoreInfo();
+
+    document.getElementById("memberForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      let username = document.getElementById("username").value;
+      let amount = document.getElementById("amount").value;
+      let question = document.getElementById("question").value;
+
+      let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+      submissions.push({username, amount, question, time: new Date().toLocaleString()});
+      localStorage.setItem("submissions", JSON.stringify(submissions));
+
+      alert("✅ Submission Saved! Admin Panel me dekh sakte ho.");
+      document.getElementById("memberForm").reset();
+    });
+  </script>
+</body>
+</html>
